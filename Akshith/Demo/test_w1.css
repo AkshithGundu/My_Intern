@@ -1,0 +1,66 @@
+/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('"C:\Users\2407436\Downloads\Kt2\_0012_Welcome_BG_3.jpg"'); /* Replace with actual background image path */
+    background-size: cover;
+    color: white;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.header img {
+    height: 40px; /* Adjust as needed */
+}
+
+.header-icons img {
+    height: 25px; /* Adjust as needed */
+    margin-left: 15px;
+}
+
+.content {
+    padding: 50px;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+p {
+    font-size: 1em;
+    max-width: 800px;
+    line-height: 1.5em;
+    margin-bottom: 20px;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px; /* Adjust as needed */
+    height: 50px; /* Adjust as needed */
+    margin-bottom: 10px; /* Adjust as needed */
+    background-color: #ff6600; /* KUKA orange color */
+    color: white;
+    border: none;
+    border-radius: 5px; /* Optional for rounded corners */
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #e65c00; /* Darker shade for hover effect */
+}

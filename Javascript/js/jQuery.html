@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<style>
+      .div1{
+        height: 300px;
+        width: 300px;
+        border: 2px solid black;
+      }
+</style>
+<body>
+    <!-- <h1 id="id1">hiiii</h1>
+
+    <h2 class="class1">hlooo</h2>
+    <h2 class="class2">bhye</h2>
+    name:<input type="text"> -->
+    <h2>John</h2>
+
+
+<br>
+    <div class="div1" >
+    
+    </div>
+</body>
+
+
+
+<script>
+
+$(document).ready(function(){
+
+    // $("#id1").click(function(){
+    //     console.log("h1 tag is selected using id")
+    // })
+
+    // $(".class1").click(function(){
+    //    console.log("h2 is selected using class")        
+    // })
+
+    //css
+    // $(".class1").click(function(){
+    //     $(".class2").css("color","red")
+        
+    // })
+
+
+
+
+    //hide()-show()-toggle
+
+    // $(".class2").dblclick(function(){
+    //     $(".class1").toggle()
+        
+    // })
+
+
+    //fadeIn()-fadeOut()
+    // $(".class2").dblclick(function(){
+    //     $(".class1").fadeOut()
+        
+    // })
+
+
+    // blur()
+    // $("input").blur(function(){
+    //     $(this).css({"background-color":"grey","font-size":"30px"})
+    // })
+
+
+    // $(".class1").dblclick(function(){
+    //     $(".class1").hide()
+        
+    // })
+    
+
+
+    //AJAX
+                    //  var htmlele="<h2>hii</h2>"
+                    // $(".div1").html(htmlele)
+   
+            $.ajax({
+                url: "users.json",
+                success: function (result) {
+                    var htmlele ="";
+                    for(let i=0;i<result.length;i++){
+                        htmlele+=`<h2>${result[i].firstName}</h2>`
+                        $(".div1").html(htmlele)
+                    }
+                    
+                },
+                error: function (status) {
+                    if (status.status == "404") {
+                        console.log("Page Not found");
+                    }
+                    console.log("Something went wrong");
+                }
+            });
+ 
+    
+})
+</script>
+
+
+
+
+
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View all</title>
+    <link rel="stylesheet" href="productsViewAll.css">
+</head>
+
+<body>
+
+
+    <div id="navbar"></div>
+
+       
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar').innerHTML = data;
+            });
+    </script>
+
+    <script>
+        function openTab(e, product) {
+
+            var item, tabcontent, tablinks;
+
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            tablinks = document.getElementsByClassName("tablinks");
+
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            document.getElementById(product).style.display = "flex";
+            e.currentTarget.className += "active";
+
+
+
+
+        }
+
+
+        function defaultOpen() {
+            document.getElementById("defaultOpen").click();
+        }
+
+        window.onload = defaultOpen;
+
+    </script>
+
+    <div class="contentWrapper">
+        <h1 class="heading">
+            All products
+        </h1>
+
+
+        <div class="productTabs">
+            <div class="allTabs">
+                <button class="tablinks" onclick="openTab(event, 'all')" id="defaultOpen">All</button>
+                <button class="tablinks" onclick="openTab(event, 'wired')">Wired</button>
+                <button class="tablinks" onclick="openTab(event, 'charger')">Charger</button>
+                <button class="tablinks" onclick="openTab(event, 'neckbands')">Neckbands</button>
+                <button class="tablinks" onclick="openTab(event, 'speaker')">Speaker</button>
+                <button class="tablinks" onclick="openTab(event, 'gaming')">Gaming headphones</button>
+                <button class="tablinks" onclick="openTab(event, 'earbuds')"> Earbuds</button>
+                <button class="tablinks" onclick="openTab(event, 'watches')">Watches</button>
+            </div>
+
+            <div id="all" class="tabcontent">
+            </div>
+
+            <div id="wired" class="tabcontent">
+            </div>
+
+            <!-- <div id="all" class="tabcontent">
+            </div> -->
+
+
+        </div>
+    </div>
+
+
+
+    <script>
+        const products = [
+            {
+                "img": "/images/cardImage.png",
+                "Time": "60 Hours Playback",
+                "Brand": "Rockerz 255 Pro+",
+                "price": "1299",
+                "orgPrice": "₹3990",
+                "Off": "67%off"
+            },
+            {
+                "img": "/images/cardImg2.png",
+                "Time": "16 Hours Playback",
+                "Brand": "Strom Call 3 Plus",
+                "price": "1449",
+                "orgPrice": "₹7499",
+                "Off": "81%off"
+            },
+            {
+                "img": "/images/cardImg3.png",
+                "Time": "35 Hours Playback",
+                "Brand": "Airdopes Alpha",
+                "price": "999",
+                "orgPrice": "₹3499",
+                "Off": "71%off"
+            },
+            {
+                "img": "/images/cardImg4.png",
+                "Time": "12 Hours Playback",
+                "Brand": "Stone 350",
+                "price": "1799",
+                "orgPrice": "₹3490",
+                "Off": "48%off"
+            },
+            {
+                "img": "/images/cardImg4.png",
+                "Time": "12 Hours Playback",
+                "Brand": "Stone 350",
+                "price": "1799",
+                "orgPrice": "₹3490",
+                "Off": "48%off"
+            },
+        ]
+
+
+        const wiredProducts = [
+            {
+                "img": "/images/wired1.png",
+                "Time": "60 Hours Playback",
+                "Brand": "Stereo Wired Earphone with Mic",
+                "price": "1299",
+                "orgPrice": "₹3990",
+                "Off": "67%off"
+            },
+            {
+                "img": "/images/wired1.png",
+
+                "Time": "16 Hours Playback",
+                "Brand": "Stereo Wired Earphone with Mic ",
+                "price": "1449",
+                "orgPrice": "₹7499",
+                "Off": "81%off"
+            },
+            {
+                "img": "/images/wired1.png",
+
+                "Time": "35 Hours Playback",
+                "Brand": "Stereo Wired Earphone with Mic",
+                "price": "999",
+                "orgPrice": "₹3499",
+                "Off": "71%off"
+            },
+            {
+                "img": "/images/wired1.png",
+
+                "Time": "Stereo Wired Earphone with Mic",
+                "Brand": "Stone 350",
+                "price": "1799",
+                "orgPrice": "₹3490",
+                "Off": "48%off"
+            },
+            {
+                "img": "/images/wired1.png",
+
+                "Time": "12 Hours Playback",
+                "Brand": "Stereo Wired Earphone Stone 350",
+                "price": "1799",
+                "orgPrice": "₹3490",
+                "Off": "48%off"
+            },
+        ]
+
+        const allCards = document.getElementById('all');
+        const wiredCards = document.getElementById('wired');
+
+        products.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'singleCardProduct';
+
+            productCard.innerHTML = `
+                <div class="cardImgWrapperProduct">
+                    <img src=${product.img} alt="${product.Brand}" class="cardimageProduct">
+                    <p class="durationProduct">${product.Time}</p>
+                </div>
+
+                <div class="productDetailsWrapperProduct">
+                    <div class="productProduct">
+                        <p class="productNameProduct">${product.Brand}</p>
+                    </div>
+                    <div class="priceDetailsProduct">
+                        <p class="price">₹${product.price} </p>
+                      
+                        <div class="orgPriceProduct">
+                            <del><p>${product.orgPrice.split('  ')[0]}</p></del>
+                            <p class="discountProduct">${product.Off}</p>
+                        </div>
+                    </div>
+
+                    <div class='addToCart'>
+                        <button class='addToCartBtn'>Add to Cart</button>
+                    </div>
+                </div>
+            `;
+
+            allCards.appendChild(productCard);
+            // wiredCards.appendChild(productCard)
+        });
+
+
+        wiredProducts.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'singleCardProduct';
+
+            productCard.innerHTML = `
+                <div class="cardImgWrapperProduct">
+                    <img src=${product.img} alt="${product.Brand}" class="cardimageProduct">
+                    <p class="durationProduct">${product.Time}</p>
+                </div>
+
+                <div class="productDetailsWrapperProduct">
+                    <div class="productProduct">
+                        <p class="productNameProduct">${product.Brand}</p>
+                    </div>
+                    <div class="priceDetailsProduct">
+                        <p class="price">₹${product.price} </p>
+                      
+                        <div class="orgPriceProduct">
+                            <del><p>${product.orgPrice.split('  ')[0]}</p></del>
+                            <p class="discountProduct">${product.Off}</p>
+                        </div>
+                    </div>
+
+                    <div class='addToCart'>
+                        <button class='addToCartBtn'>Add to Cart</button>
+                    </div>
+                </div>
+            `;
+
+            // allCards.appendChild(productCard);
+            wiredCards.appendChild(productCard)
+        });
+
+    </script>
+</body>
+
+</html>

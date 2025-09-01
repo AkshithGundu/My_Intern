@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecom</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> -->
+    <!-- <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script> -->
+
+
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+       
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar').innerHTML = data;
+            });
+    </script>
+
+    <div class="bannerOuter">
+        <div class="banner">
+            <div class="bannerText">
+                <div class="bannerTextHead">
+                    <h1 class="text">Grab upto 50% off On Selected Headphone</h1>
+                </div>
+                <button class="buyBtn">Buy Now</button>
+            </div>
+            <div class="imgWrapper">
+                <img src="/images/heroImg.png" alt="heroImg" class="heroImg">
+            </div>
+        </div>
+    </div>
+
+    <!-- sale -->
+    <div class="cards">
+
+        <div class="cardsTop">
+
+
+            <div class="header">
+                <h2 class="cardsHead">Sale is <span class="cardsLive">Live</span></h2>
+            </div>
+
+            <div class="explore">
+                <a href="/productsViewAll.html">
+                    <button class="exploreMore">
+                        View All >>
+                    </button>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="allCards" id="allCards">
+            <!-- <div class="singleCard">
+
+            <p class="ribbon">New Launch</p>
+
+                <div class="cardImgWrapper">
+                    <img src="/images/cardImage.png" alt="earbud1" class="cardimage">
+                    <p class="duration">
+                        100 Hours Playback
+                    </p>
+                </div>
+
+
+
+                <div class="product">
+                    <p class="productName">Airdrope 181 Pro</p>
+
+                </div>
+                <div class="priceDetails">
+                    <p class="price">₹999</p>
+                    <div class="orgPrice">
+                        <del>
+                            <p>₹4990</p>
+                        </del>
+                        <p class="discount">80%off</p>
+                    </div>
+                </div> 
+            </div> -->
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                "img": "/images/cardImage.png",
+                "Time": "60 Hours Playback",
+                "Brand": "Rockerz 255 Pro+",
+                "price": "1299",
+                "orgPrice": "₹3990",
+                "Off": "67%off"
+            },
+            {
+                "img": "/images/cardImg2.png",
+                "Time": "16 Hours Playback",
+                "Brand": "Strom Call 3 Plus",
+                "price": "1449",
+                "orgPrice": "₹7499",
+                "Off": "81%off"
+            },
+            {
+                "img": "/images/cardImg3.png",
+                "Time": "35 Hours Playback",
+                "Brand": "Airdopes Alpha",
+                "price": "999",
+                "orgPrice": "₹3499",
+                "Off": "71%off"
+            },
+            {
+                "img": "/images/cardImg4.png",
+                "Time": "12 Hours Playback",
+                "Brand": "Stone 350",
+                "price": "1799",
+                "orgPrice": "₹3490",
+                "Off": "48%off"
+            }
+        ]
+
+        const allCards = document.getElementById('allCards');
+
+        products.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'singleCard';
+
+            productCard.innerHTML = `
+                <p class="ribbon">New launch</p>
+                <div class="cardImgWrapper">
+                    <img src=${product.img} alt="${product.Brand}" class="cardimage">
+                    <p class="duration">${product.Time}</p>
+                </div>
+                <div class="product">
+                    <p class="productName">${product.Brand}</p>
+                </div>
+                <div class="priceDetails">
+                    <p class="price">₹${product.price}</p>
+                    <div class="orgPrice">
+                        <del><p>${product.orgPrice.split(' ')[0]}</p></del>
+                        <p class="discount">${product.Off}</p>
+                    </div>
+                </div>
+            `;
+
+            allCards.appendChild(productCard);
+        });
+    </script>
+
+
+
+    <div class="newlaunchBanner">
+        <div class="newLaunch">
+
+            <p class="newProductName">DUMMY NAME</p>
+            <div class="textContent">
+                <p class="newLaunchHead">New launch</p>
+
+                <p class="newLaunchSubText">100 hours playtime</p>
+            </div>
+
+            <div class="newLaunchImageWrapper">
+                <img src="/images/newLaunch.png" alt="newLaunch" class="newLaunchImage" />
+            </div>
+        </div>
+    </div>
+
+    <!-- top categories -->
+
+
+    <div class="cards">
+
+        <div class="cardsTop">
+
+
+            <div class="header">
+                <h2 class="cardsHead">Top <span class="cardsLive">Categories</span></h2>
+            </div>
+
+            <div class="explore">
+                <button class="exploreMore">
+                    View All >>
+                </button>
+            </div>
+
+        </div>
+
+        <div class="allCategories" id="allCategories"></div>
+    </div>
+
+    <script>
+        const categories = [
+            {
+                "img": "/images/category1.png",
+                "Brand": "Neck band",
+            },
+            {
+                "img": "/images/category2.png",
+                "Brand": "Bluetooth earphones",
+            },
+            {
+                "img": "/images/category3.png",
+                "Brand": "Wired earphones",
+            },
+            {
+                "img": "/images/category4.png",
+                "Brand": "Gaming earphones",
+            },
+        ]
+
+        const categoriesCards = document.getElementById('allCategories');
+
+        categories.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'singleCard';
+
+            productCard.innerHTML = `
+                <div class="cardImgWrapper">
+                    <img src=${product.img} alt="${product.Brand}" class="cardimage">
+                </div>
+                <div class="productType">
+                    <p class="productTypeName">${product.Brand}</p>
+                </div>
+              
+            `;
+
+            categoriesCards.appendChild(productCard);
+        });
+    </script>
+
+
+    <!--carousel block-->
+    <div class="carousel-container">
+        <div class="innercarousel">
+            <div class="carousel-item mySlides">
+                <!--slide1-->
+                <div class="slide1 ">
+                    <div class="div1">
+                        <div>
+                            <p class="happy"><b>HAPPY MOTHER'S DAY</b></p><br>
+                            <h1 class="head1">A GIFT THAT <BR><span>THINKS FOR HER</span></h1><BR><BR>
+                            <h1 class="head1">UPTO 75% OFF*</h1>
+                            <a href="index.html"><button class="btns1">SHOP NOW</button></a>
+                        </div>
+                        <div>
+                            <img src="/images/boat1.webp" class="image1" alt="boat1">
+                            <img src="/images/head1.png" class="image1" alt="head1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--slide3-->
+            <div class="carousel-item mySlides">
+                <div class="slide3">
+                    <div class="div3">
+                        <div>
+                            <h1>Best place to buy boAt is<BR><span class="size">bo<span class="sboat">A</span>t </span>
+                            </h1><BR><BR>
+                            <h1>Free Extended Warranty</h1>
+                            <a href="boat21.html"><button class="btns1">BUY FROM THE OFFICIAL STORE</button></a>
+                        </div>
+                        <div>
+                            <img src="/images/boat2.webp" class="vhjj" alt="boat2">
+                            <img src="/images/boat21.webp" class="vhjj" alt="boat21">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--slide4-->
+            <div class="carousel-item mySlides">
+                <div class="slide4">
+                    <div class="div4">
+                        <div>
+                            <h1 class="head1">Best ComBo Offer<BR><span class="size1">365 DAYS</span></h1>
+                            <h1 class="head1">From boAt</h1>
+                            <a href="Combo.html"><button class="btns1">BUY NOW</button></a>
+                        </div>
+                        <div>
+                            <img src="/images/watch1.webp" class="combo" alt="watch1">
+                            <img src="/images/head1.png" class="combo" alt="head1">
+                            <img src="/images/boat1.webp" class="combo" alt="boat1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--ndcmoemcmwcokmmc-->
+            <div class="carousel-item mySlides">
+                <div class="slide2">
+                    <div class="div5">
+                        <div>
+                            <h1 class="head1">BOAT SMART WATCH<BR><span>XTEND-DEEPBLUE</span></h1><BR><BR><BR>
+                            <h1 class="head">Grab@₹1,199</h1>
+                            <a href="watch1.html"><button class="btns1">SHOP NOW</button></a>
+                        </div>
+                        <div>
+                            <img src="/images/watch1.webp" class="image1" alt="boat2">
+                            <img src="/images/watch12.png" class="image1" alt="boat21">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+    </div>
+
+
+    <script>
+
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        // Next/previous controls
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        // Thumbnail image controls
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+
+            // handle when n is greater than the length
+            if (n > slides.length) { slideIndex = 1 }
+
+            // handle when n is lesser than 1
+            if (n < 1) { slideIndex = slides.length }
+
+
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+            slides[slideIndex - 1].style.display = "block";
+
+        }
+
+
+
+    </script>
+
+
+    <footer class="footerWrapper">
+
+        <div class="footer">
+
+            <ul class="footerMenuItems">
+                <li class="listItem">Home</li>
+                <li class="listItem">Deals</li>
+                <li class="listItem"> Wishlist</li>
+
+                <li class="listItem">Cart</li>
+                <li class="listItem">Account</li>
+            </ul>
+
+            <ul class="footerMenuItems">
+                <li class="listItem">About us</li>
+                <li class="listItem">Contact us</li>
+                <li class="listItem"> Rate us</li>
+            </ul>
+
+            <ul class="footerMenuItems">
+                <li class="listItem">+91 6897929XXX</li>
+                <li class="listItem">dummy@gmail.com</li>
+                <li class="listItem"> Street, City, Country</li>
+            </ul>
+
+
+
+        </div>
+
+    </footer>
+</body>
+
+</html>

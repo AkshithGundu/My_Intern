@@ -1,0 +1,33 @@
+body{
+    background-color: rgb(189, 232, 232);
+
+}
+.watch{
+    color: black;
+    display:flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px;
+    margin: 10 10 10 10;
+}
+#watch1{
+    border-radius: 20px;
+    width: 500px;
+    height: 500px;
+    background-color: rgb(173, 157, 171);
+}
+#price sub{
+    text-decoration: line-through;
+}
+.btns2{
+    
+    background-color: bisque;
+    border-radius: 10px;
+}
+.akshith{
+    border-radius: 30PX;
+    padding: 30PX;
+    width: 500px;
+    height: 500px;
+    /* background-color: red; */
+}

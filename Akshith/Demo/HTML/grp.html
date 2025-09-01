@@ -1,0 +1,143 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bar Graph Progress</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    canvas {
+      max-width: 600px;
+      margin: auto;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+ 
+  <h2>Interactive Bar Graph</h2>
+  <canvas id="barChart"></canvas>
+ 
+  <div class="buttons">
+    <button onclick="updateBar(25)">25%</button>
+    <button onclick="updateBar(50)">50%</button>
+    <button onclick="updateBar(75)">75%</button>
+    <button onclick="updateBar(100)">100%</button>
+  </div>
+ 
+  <script>
+    const ctx = document.getElementById('barChart').getContext('2d');
+ 
+    const barChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Progress'],
+        datasets: [{
+          label: 'Percentage',
+          data: [25],
+          backgroundColor: '#4caf50',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100
+          }
+        }
+      }
+    });
+ 
+    function updateBar(value) {
+barChart.data.datasets[0].data[0] = value;
+      barChart.update();
+    }
+  </script>
+ 
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animate</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+       
+        .container {
+            width: 600px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            background-color: aqua;
+        }
+ 
+        .box {
+            background-color: red;
+            width: 25%;
+            height: 200px;
+        }
+ 
+        button {
+            margin: 20px;
+            background-color: green;
+            height: 50px;
+            width: 100px;
+            border: 2px solid black;
+            border-radius: 10px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box"></div>
+    </div>
+    <button id="fifty-per">50</button>
+    <button id="seventy-per">75</button>
+    <button id="hundred-per">100</button>
+    <button type="reset" id="reset">Reset</button>
+ 
+    <script>
+        const buttons = document.querySelectorAll("button");
+        const box = document.querySelector(".box");
+ 
+        buttons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const width = e.target.innerHTML;
+ 
+                if (width === "50") {
+                    box.style.width = "50%";
+                } else if (width === "75") {
+                    box.style.width = "75%";
+                } else if (width === "100") {
+                    box.style.width = "100%";
+                } else if (e.target.id === "reset") {
+                    box.style.width = "25%";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Progress Graph</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .progress-container {
+      width: 80%;
+      height: 30px;
+      background-color: #e0e0e0;
+      border-radius: 15px;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 25%;
+      background-color: #4caf50;
+      text-align: center;
+      line-height: 30px;
+      color: white;
+      transition: width 0.5s ease;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+ 
+  <h2>Progress Graph</h2>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar">25%</div>
+  </div>
+ 
+  <div class="buttons">
+    <button onclick="updateProgress(25)">25%</button>
+    <button onclick="updateProgress(50)">50%</button>
+    <button onclick="updateProgress(75)">75%</button>
+    <button onclick="updateProgress(100)">100%</button>
+  </div>
+ 
+  <script>
+    function updateProgress(percent) {
+      const bar = document.getElementById("progressBar");
+      bar.style.width = percent + "%";
+      bar.textContent = percent + "%";
+    }
+  </script>
+ 
+</body>
+</html>
+ 

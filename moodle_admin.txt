@@ -1,0 +1,3 @@
+http://localhost/moodle/admin/index.php?cache=0&lang=en&agreelicense=1
+
+http://localhost/moodle/admin/index.php?cache=1

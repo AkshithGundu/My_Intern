@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>User Registration</title>
+    <script>
+        function validateForm() {
+            const email = document.forms["userForm"]["email"].value;
+            const phone = document.forms["userForm"]["phone_number"].value;
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^[0-9]{10}$/;
+
+            if (!emailRegex.test(email)) {
+                alert("Please enter a valid email.");
+                return false;
+            }
+
+            if (!phoneRegex.test(phone)) {
+                alert("Please enter a valid 10-digit phone number.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h2>User Registration Form</h2>
+    <form name="userForm" action="submit.php" method="POST" onsubmit="return validateForm();">
+        <label>First Name:</label>
+        <input type="text" name="First_name" required><br><br>
+
+        <label>Last Name:</label>
+        <input type="text" name="Last_name" required><br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required><br><br>
+
+        <label>Phone Number:</label>
+        <input type="text" name="phone_number" required><br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="Gender" value="Male" required> Male
+        <input type="radio" name="Gender" value="Female" required> Female<br><br>
+
+        <label>Course:</label>
+        <select name="Course" required>
+            <option value="">Select</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JAVASCRIPT">JAVASCRIPT</option>
+            <option value="PHP">PHP</option>
+            <option value="MYSQL">MYSQL</option>
+        </select><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    </body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+ 
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js">
+ 
+    </script>
+    <style>
+        .accordianOverlay {
+            display: flex;
+            flex-direction: column;            
+            font-family: Arial;
+            gap: 10px;
+        }
+ 
+        .accordian {
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        .header {
+            background-color: #aeaeae;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            height: 50px;
+            cursor: pointer;
+        }
+        .body {
+            padding: 20px;
+            background-color: #be6464;
+            display: none;
+        }
+        .body.selected {
+            display: block;
+        }
+        .createAccordian {
+            background-color: #aeaeae;
+            width: 100px;
+            text-align: center;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 10px auto;
+        }
+           
+    </style>
+</head>
+ 
+<body>
+    <input type="number" class="number"/>
+    <div class="createAccordian">Create</div>
+ 
+    <div class="accordianOverlay">
+        <!-- <div class="accordian">
+            <div class="header">Accordian 1</div>
+            <div class="body">
+                Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+            </div>
+        </div>
+        <div class="accordian">
+            <div class="header">Accordian 1</div>
+            <div class="body">
+                Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+            </div>
+        </div>
+        <div class="accordian">
+            <div class="header">Accordian 1</div>
+            <div class="body">
+                Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+            </div>
+        </div>
+        <div class="accordian">
+            <div class="header">Accordian 1</div>
+            <div class="body">
+                Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+            </div>
+        </div> -->
+    </div>
+   
+    <script>
+        $(document).ready(function(){
+           
+            $(".header").click(function(){
+                $(".body").removeClass("selected");
+                $(this).parent().find(".body").addClass("selected");
+            });
+        });
+ 
+    </script>
+</body>
+ 
+</html>
+ 

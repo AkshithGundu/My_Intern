@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+ 
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js">
+ 
+    </script>
+    <style>
+        form {
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            width: 500px;
+            border: 1px solid;
+            border-radius: 5px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 20px;
+        }
+ 
+        .errorMsg {
+            background-color: red;
+            columns: #fff;
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <form method="post" id="loginForm" action="login.php">
+ 
+        <div class="errorMsg"></div>
+ 
+        <input type="text" class="userId" placeholder="User Id" />
+ 
+        <input type="password" class="pwd" placeholder="Password" />
+
+        <input type="text" class="rle" placeholder="Role" />
+ 
+        <input type="submit" class="submitBtn" value="Login" />
+ 
+ 
+    </form>
+    <script>
+        $(document).ready(function () {
+            $(".submitBtn").click(function (event) {
+                event.preventDefault();
+                var userId = $(".userId").val();
+                var pwd = $(".pwd").val();
+                var rle = $(".rle").val();
+               
+                if (userId == "") {
+                    $(".errorMsg").html("Please enter User Id");
+                    $(".errorMsg").show();
+                }                
+                if (pwd == "") {
+                    $(".errMsg").html("Please enter Password");
+                    $(".errMsg").show();
+                }
+                if (rle == "") {
+                    $(".errMsg").html("Please enter Role");
+                    $(".errMsg").show();
+                }
+               
+            });
+        });
+    </script>
+</body>
+ 
+</html>
+ 

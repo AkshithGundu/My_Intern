@@ -1,0 +1,559 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* background: #030303; */
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 100px 0 0;
+
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #030303;
+    color: #F1EFEC;
+    padding: 20px;
+
+    z-index: 1000;
+
+
+}
+
+
+.navbarInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+    gap: 30px;
+}
+
+.menuItems {
+    display: flex;
+    width: 70%;
+    /* justify-content: end; */
+    text-decoration: none;
+    list-style: none;
+    justify-content: left;
+    gap: 20px;
+
+}
+
+.logo {
+    font-weight: 700;
+}
+
+
+.listItem {
+    display: flex;
+    gap: 4px;
+    color: #F1EFEC;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition-duration: 0.5s;
+}
+
+.linkTo {
+    color: #F1EFEC;
+    text-decoration: none;
+
+}
+
+.listItem:hover {
+    color: #030303;
+    background: #D4C9BE;
+
+}
+
+
+.bannerOuter {
+    padding: 0 40px 0;
+    margin-bottom: 20px;
+    /* background: #030303; */
+
+}
+
+.banner {
+    display: flex;
+    background: #D4C9BE;
+    /* justify-content: space-around; */
+    padding: 20px;
+    justify-content: space-evenly;
+    border-radius: 10px;
+    align-items: center;
+    /* width: 100%; */
+    height: 400px;
+
+
+}
+
+.imgWrapper {
+    /* width: 200px;
+    height: 30px; */
+    margin-right: 20px;
+
+}
+
+
+.heroImg {
+    transition: 2s;
+    cursor: pointer;
+}
+
+.heroImg:hover {
+    transform: rotateY(360deg);
+}
+
+.bannerText {
+    max-width: 500px;
+}
+
+.bannerTextHead {
+    margin-bottom: 40px;
+
+}
+
+.text {
+    /* color: red; */
+    font-size: 40px;
+    color: #030303;
+    font-weight: 700;
+
+
+}
+
+.buyBtn {
+    border-radius: 10px;
+    background-color: #030303;
+    color: #F1EFEC;
+    border: none;
+    padding: 10px 30px;
+    cursor: pointer;
+    transition-duration: 0.5s;
+    font-weight: 600;
+
+}
+
+.buyBtn:hover {
+    background-color: white;
+    color: #030303;
+}
+
+
+
+.cards,
+.newlaunchBanner {
+    padding: 0 30px;
+    margin-bottom: 30px;
+
+}
+
+.newLaunch {
+    padding: 0 50px;
+    border-radius: 10px;
+    background: #030303;
+    display: flex;
+    /* justify-content: space-between;/ */
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.newProductName {
+    color: #F1EFEC;
+    font-size: 35px;
+    font-weight: 700;
+    border-bottom: 5px solid #002262;
+}
+
+
+.textContent {
+    color: #D4C9BE;
+
+}
+
+.newLaunchHead {
+    font-size: 30px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.newLaunchSubText {
+    font-size: 20px;
+    color: orange;
+    font-style: italic;
+}
+
+
+.newLaunchImage {
+    width: 150px;
+}
+
+/* .cards:last-child{
+    margin-bottom: 0;
+    padding-bottom: ;
+} */
+
+
+.header {}
+
+.cardsHead {
+    font-weight: 600;
+    font-size: 30px;
+
+}
+
+
+.cardsLive {
+    border-bottom: 2px solid red;
+    font-style: italic;
+    padding-bottom: 2px;
+}
+
+
+.singleCard {
+    min-width: 280px;
+    width: 280px;
+    background-color: #f3f0f0;
+    border-radius: 10px;
+    /* height: 300px; */
+    overflow: hidden;
+    position: relative;
+    transition: 0.5s;
+}
+
+.singleCard:hover {
+    transform: scale(1.05);
+}
+
+.ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #030303;
+    border-radius: 0 0 10px 0;
+    padding: 5px 20px;
+    color: #ffff;
+    font-size: 12px;
+    /* font-style: italic; */
+    z-index: 2;
+}
+
+.cardImgWrapper {
+    position: relative;
+}
+
+.cardimage {
+    height: 280px;
+    width: 280px;
+    /* position: relative; */
+
+    object-fit: cover;
+    border-radius: 10px;
+    /* overflow: hidden; */
+
+}
+
+
+.accountBtn {
+    background: none;
+    padding: 10px;
+    color: #F1EFEC;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.5s;
+}
+
+.accountBtn:hover {
+    color: #030303;
+    background: #D4C9BE;
+
+}
+
+.duration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+    width: auto;
+    /* margin: 0 -20px; */
+    /* width: 20px; */
+    background: orange;
+    border-radius: 0 0 10px 10px;
+    padding: 10px 5px;
+    font-size: 15px;
+    font-weight: 600;
+    font-style: italic;
+}
+
+
+.product {
+    padding: 10px 0;
+    margin: 0 10px;
+    border-bottom: 3px dotted rgb(207, 206, 206);
+}
+
+.productName {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+
+.priceDetails {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+.orgPrice {
+    color: gray;
+    font-size: 12px;
+    display: flex;
+    align-items: end;
+    gap: 5px;
+}
+
+.discount {
+    /* font-size: 18px; */
+    color: green;
+    font-weight: 700;
+}
+
+
+.cardsTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+
+}
+
+
+.exploreMore {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #002262;
+    font-size: 15px;
+    font-weight: 700;
+    /* padding: 10px; */
+    transition: border-bottom 0.3s ease;
+}
+
+.exploreMore:hover {
+    border-bottom: 1px solid #002262;
+
+}
+
+
+.allCards,
+.allCategories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.productType {
+    padding: 10px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+
+.footerWrapper {
+    width: 100%;
+    background: #030303;
+    min-height: 150px;
+}
+
+.footer {
+    padding: 20px;
+    display: flex;
+    color: #D4C9BE;
+    justify-content: space-evenly;
+}
+
+
+
+.div1 {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: rgb(226, 197, 133);
+}
+ 
+.head1 {
+    color: rgb(18, 11, 11);
+    font-style: italic;
+}
+ 
+ 
+ 
+.div5 {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: rgb(108, 206, 136);
+}
+ 
+ 
+.image1{
+    width: 200Px;
+    height: 200PX;
+}
+ 
+.div3 {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: rgba(50, 49, 51, 0.484);
+}
+.vhjj {
+    width: 300Px;
+    height: 300PX;
+}
+ 
+.sboat {
+    color: red;
+}
+ 
+.size {
+    font-size: 100px;
+}
+ 
+.div4 {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: rgba(47, 175, 203, 0.484);
+}
+ 
+ 
+ 
+.combo {
+    width: 200Px;
+    height: 200PX;
+}
+ 
+.size1 {
+    color: red;
+    font-size: 100px;
+}
+ 
+.btns1{
+    color: azure;
+    border: none;
+    padding: 10px 2px;
+    border-radius: 10px;
+    background-color: rgb(84, 82, 87);
+}
+ 
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+   
+}
+ 
+.innercarousel {
+    display: flex;
+    /* max-width: 1000px; */
+    position: relative;
+    margin: auto;
+}
+ 
+.carousel-item {
+    width: 100%;
+    flex-shrink: 0;
+    /* animation: slide 12s infinite; */
+ 
+ 
+}
+ 
+ 
+ 
+   
+ 
+/* Hide the images by default */
+.mySlides {
+    display: none;
+}
+ 
+/* Next & previous buttons */
+.prev,
+.next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    margin-top: -22px;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+ 
+/* Position the "next button" to the right */
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+ 
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover,
+.next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+ 
+ 
+ 
+.active,
+.dot:hover {
+    background-color: #717171;
+}
+ 
+/* Fading animation */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+    an
+}
+ 
+@keyframes fade {
+    from {
+        opacity: 0.4
+    }
+ 
+    to {
+        opacity: 1
+    }
+}
+ 
